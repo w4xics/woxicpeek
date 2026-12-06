@@ -1,267 +1,697 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>woxicbabapeek</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:"Poppins",sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;overflow-x:hidden;}
-.fade-in{animation:fadeIn 1s ease forwards;opacity:0;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERSOY KOMBAT // CHEAT & LOADER HUB</title>
+  <style>
+    :root {
+      --bg: #07090d;
+      --panel: #0e131a;
+      --panel-2: #141c26;
+      --line: #243040;
+      --red: #ff2e4c;
+      --red-dim: rgba(255, 46, 76, 0.16);
+      --cyan: #00e5ff;
+      --cyan-dim: rgba(0, 229, 255, 0.14);
+      --gold: #f5b935;
+      --green: #16db65;
+      --text: #eef3f8;
+      --muted: #8b99ab;
+    }
 
-/* Giriş/Kayıt */
-.login-screen{position:fixed;top:0;left:0;width:100%;height:100%;display:flex;justify-content:center;align-items:center;background:rgba(0,0,0,0.95);z-index:9999;}
-.login-box{background:rgba(255,255,255,0.1);padding:40px;border-radius:20px;backdrop-filter:blur(12px);text-align:center;width:300px;animation:fadeIn 1.5s ease forwards;}
-.login-box h2{margin-bottom:20px;}
-.login-box input{width:100%;padding:10px;margin:10px 0;border:none;border-radius:10px;outline:none;}
-.btn{padding:12px 25px;background:#00e6ff;border:none;border-radius:30px;font-size:16px;color:#000;cursor:pointer;transition:0.3s;margin-top:15px;}
-.btn:hover{transform:scale(1.1);box-shadow:0 0 15px #00e6ff;}
-.error{color:#ff5555;font-size:14px;margin-top:10px;}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
 
-/* Navbar */
-header{position:fixed;top:0;left:0;width:100%;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.4);backdrop-filter:blur(10px);z-index:100;animation:slideDown 1s ease forwards;}
-@keyframes slideDown{from{transform:translateY(-100%);}to{transform:translateY(0);}}
-header h1{font-size:24px;letter-spacing:2px;}
-nav a{margin:0 15px;text-decoration:none;color:#fff;position:relative;transition:color 0.3s;}
-nav a::after{content:"";position:absolute;bottom:-5px;left:0;width:0;height:2px;background:#00e6ff;transition:width 0.3s;}
-nav a:hover::after{width:100%;}
+    body {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 46, 76, 0.16), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(0, 229, 255, 0.10), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-/* Hero */
-.hero{height:80vh;display:flex;justify-content:center;align-items:center;text-align:center;flex-direction:column;animation:fadeIn 2s ease forwards;}
-.hero h2{font-size:3rem;margin-bottom:20px;}
-.hero p{font-size:1.2rem;margin-bottom:30px;}
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 50;
+    }
 
-/* Ürünler */
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;padding:120px 50px;}
-.product{background:rgba(255,255,255,0.1);padding:20px;border-radius:20px;backdrop-filter:blur(12px);text-align:center;transform:translateY(50px);opacity:0;transition:0.7s;}
-.product.visible{transform:translateY(0);opacity:1;}
-.product img{width:100%;border-radius:15px;margin-bottom:15px;}
-.product h3{margin-bottom:10px;}
-.product p{font-size:0.9rem;margin-bottom:10px;}
-.product input{width:50px;padding:5px;border-radius:8px;border:none;outline:none;margin-bottom:10px;}
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 9, 13, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
 
-/* Sepet */
-#cart{position:fixed;top:80px;right:20px;background:rgba(0,0,0,0.7);padding:15px;border-radius:15px;max-width:300px;display:none;}
-#cart h4{margin-bottom:10px;}
-#cart ul{list-style:none;max-height:200px;overflow-y:auto;padding:0;}
-#cart li{margin-bottom:5px;font-size:14px;display:flex;justify-content:space-between;}
+    .nav {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-/* Footer */
-footer{text-align:center;padding:20px;background:rgba(0,0,0,0.5);font-size:14px;letter-spacing:1px;}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      font-size: 18px;
+    }
 
-/* Modal */
-.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;justify-content:center;align-items:center;z-index:99999;display:none;}
-.modal-content{background:rgba(255,255,255,0.1);padding:40px;border-radius:20px;text-align:center;backdrop-filter:blur(12px);}
-.modal-content h2{margin-bottom:20px;}
-.modal-content input{width:80%;padding:10px;margin:10px 0;border:none;border-radius:10px;outline:none;}
+    .brand-tag {
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 3px;
+      letter-spacing: 1px;
+    }
 
-/* Sonuç modal animasyonları */
-#resultModal.success .modal-content{
-  border: 3px solid #0f0;
-  box-shadow: 0 0 20px #0f0;
-  animation: glow 1s ease infinite alternate;
-}
-#resultModal.fail .modal-content{
-  border: 3px solid #f00;
-  animation: shake 0.5s;
-}
-@keyframes glow{
-  from {box-shadow:0 0 10px #0f0;}
-  to {box-shadow:0 0 25px #0f0;}
-}
-@keyframes shake{
-  0%{transform:translateX(0);}
-  25%{transform:translateX(-5px);}
-  50%{transform:translateX(5px);}
-  75%{transform:translateX(-5px);}
-  100%{transform:translateX(0);}
-}
-</style>
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 30px 20px 60px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255, 46, 76, 0.14), rgba(14, 19, 26, 0.96) 50%, rgba(0, 229, 255, 0.08));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.8vw, 36px);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 620px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .game-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: var(--red-dim);
+      color: var(--red);
+      letter-spacing: 0.8px;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: rgba(22, 219, 101, 0.15);
+      color: var(--green);
+    }
+
+    .card h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #d2dce8;
+    }
+
+    .features li::before {
+      content: "▸ ";
+      color: var(--red);
+      font-weight: bold;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .price-info {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 {
+      font-size: 18px;
+    }
+
+    .close-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .plan-opt {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 10px;
+      text-align: center;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .plan-opt.active {
+      border-color: var(--red);
+      background: var(--red-dim);
+    }
+
+    .plan-opt strong {
+      font-size: 14px;
+    }
+
+    .plan-opt span {
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .plan-opt.rat-opt span {
+      color: var(--green);
+    }
+
+    .card-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--cyan);
+    }
+
+    .free-box {
+      background: rgba(22, 219, 101, 0.1);
+      border: 1px solid rgba(22, 219, 101, 0.4);
+      color: var(--green);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .key-box {
+      background: #05070a;
+      border: 1px dashed var(--cyan);
+      color: var(--cyan);
+      padding: 12px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      text-align: center;
+      margin: 14px 0;
+      word-break: break-all;
+    }
+
+    .key-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--panel-2);
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      z-index: 60;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <span>ERSOY KOMBAT</span>
+        <span class="brand-tag">CHEAT HUB</span>
+      </div>
+      <div class="nav-actions">
+        <div class="pill"><span class="dot"></span> Aktif: <strong id="activeUsersCount" style="color:var(--cyan)">148</strong></div>
+        <button class="btn-ghost" onclick="openKeysModal()">Anahtarlarım (<span id="keysCount">0</span>)</button>
+        <button class="btn-primary" onclick="downloadLoader()">İndir</button>
+      </div>
+    </div>
+  </header>
 
-<!-- Giriş/Kayıt -->
-<div class="login-screen" id="loginScreen">
-  <div class="login-box">
-    <h2>WoxicGo</h2>
-    <input type="text" id="username" placeholder="Kullanıcı Adı">
-    <input type="password" id="password" placeholder="Şifre">
-    <button class="btn" onclick="login()">Giriş</button>
-    <button class="btn" onclick="register()">Kayıt Ol</button>
-    <p class="error" id="errorMsg"></p>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>ERSOY KOMBAT <span>CHEAT HUB</span></h1>
+        <p>
+          Enayi Ersoy Kombat FREE CHEAT 
+          <code>w4xicHub.rar - 28.7 MB</code> indirme sayfasına gidebilir veya Satın Al ile
+          Aylık, Yıllık ve ücretsiz RAT paketini seçebilirsin.
+        </p>
+      </div>
+      <button class="btn-ghost" onclick="downloadLoader()">
+        <a href="https://dosya.co/cq84hlgxb9cg/w4xicHub.rar.html" target="_blank" style="color:inherit;text-decoration:none;">w4xicHub.rar - 28.7 MB</a>
+      </button>
+    </section>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="game-badge">ERSOY KOMBAT</span>
+        <span class="status-badge">UNDETECTED</span>
+      </div>
+      <h2>ERSOY KOMBAT // FULL MODULE</h2>
+      <p>
+        Ghost Rider ve Emrullah maçları için tam erişim paketi. Tek tıkla indirme veya paket seçimiyle lisans oluşturma.
+      </p>
+      <ul class="features">
+        <li>God Mode & Instant Skill Reset</li>
+        <li>Hitbox & Combo Assist Overlay</li>
+        <li>Aylık / Yıllık / RAT Paket Seçenekleri</li>
+      </ul>
+      <div class="card-footer">
+        <div class="price-info">Aylık $10 • Yıllık $35 • RAT Ücretsiz</div>
+        <div class="btn-row">
+          <button class="btn-ghost" onclick="downloadLoader()">İndir</button>
+          <button class="btn-primary" onclick="openBuyModal()">Satın Al</button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Paket & Ödeme Modalı -->
+  <div class="overlay" id="buyOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Ersoy Kombat Paket Seçimi</h3>
+        <button class="close-btn" onclick="closeBuyModal()">✕</button>
+      </div>
+
+      <div class="plan-grid">
+        <button class="plan-opt active" id="opt-monthly" onclick="selectPlan('monthly')">
+          <strong>Aylık</strong>
+          <span>$10.00</span>
+        </button>
+        <button class="plan-opt" id="opt-yearly" onclick="selectPlan('yearly')">
+          <strong>Yıllık</strong>
+          <span>$35.00</span>
+        </button>
+        <button class="plan-opt rat-opt" id="opt-rat" onclick="selectPlan('rat')">
+          <strong>RAT</strong>
+          <span>Ücretsiz</span>
+        </button>
+      </div>
+
+      <div class="card-form" id="cardForm">
+        <input type="text" id="cardNumber" placeholder="Kart Numarası (Ne yazarsan kabul eder)" />
+        <div class="form-row">
+          <input type="text" id="cardExpiry" placeholder="AA/YY" />
+          <input type="text" id="cardCvc" placeholder="CVC" />
+        </div>
+        <input type="text" id="cardHolder" placeholder="Kart Üzerindeki İsim" />
+      </div>
+
+      <div class="free-box" id="ratBox" style="display:none;">
+        <strong>RAT</strong> seçildi — ücret istenmez. Onayla dediğinde doğrudan ücretsiz lisans anahtarı oluşturulur.
+      </div>
+
+      <button class="btn-primary" id="confirmBuyBtn" style="width:100%;" onclick="confirmPurchase()">
+        Ödemeyi Onayla ($10.00)
+      </button>
+    </div>
   </div>
-</div>
 
-<!-- Navbar -->
-<header>
-  <h1>Woxic</h1>
-  <nav>
-    <a href="#">Ana Sayfa</a>
-    <a href="#">Ürünler</a>
-    <a href="#" onclick="showCart()">Sepet</a>
-  </nav>
-</header>
-
-<!-- Hero -->
-<section class="hero fade-in">
-  <h2>🛒 WoxicGo</h2>
-  <p>Dolandırılma Garantili Alışveriş Deneyimi.</p>
-</section>
-
-<!-- Ürünler -->
-<section class="products" id="products"></section>
-
-<!-- Sepet -->
-<div id="cart">
-  <h4>Sepet</h4>
-  <ul id="cartItems"></ul>
-  <button class="btn" onclick="checkout()">Öde</button>
-  <button class="btn" onclick="hideCart()">Alışverişe Devam Et</button>
-</div>
-
-<!-- Ödeme Modal -->
-<div class="modal" id="paymentModal">
-  <div class="modal-content">
-    <h2>Ödeme Bilgileri</h2>
-    <input type="text" id="cardNumber" placeholder="Kart Numarası" maxlength="19">
-    <input type="text" id="expiryDate" placeholder="Son Kullanma Tarihi (MM/YY)" maxlength="5">
-    <input type="text" id="cvv" placeholder="CVV" maxlength="3">
-    <input type="text" id="address" placeholder="Adres">
-    <button class="btn" onclick="processPayment()">Öde</button>
+  <!-- Key Sonuç Modalı -->
+  <div class="overlay" id="keyResultOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="resultTitle">Lisans Oluşturuldu</h3>
+        <button class="close-btn" onclick="closeKeyResult()">✕</button>
+      </div>
+      <p id="resultDesc" style="font-size:13px;color:var(--muted);"></p>
+      <div class="key-box" id="generatedKeyBox"></div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-primary" style="flex:1;" onclick="copyKey()">Key Kopyala</button>
+        <button class="btn-ghost" onclick="closeKeyResult()">Kapat</button>
+      </div>
+    </div>
   </div>
-</div>
 
-<!-- Ödeme Kontrol Modal -->
-<div class="modal" id="processingModal">
-  <div class="modal-content">
-    <h2>Ödeme Kontrol Ediliyor...</h2>
-    <p>Lütfen bekleyin...</p>
+  <!-- Anahtarlarım Modalı -->
+  <div class="overlay" id="keysOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Oluşturulan Anahtarlar</h3>
+        <button class="close-btn" onclick="closeKeysModal()">✕</button>
+      </div>
+      <div id="keysList" style="max-height:280px;overflow:auto;"></div>
+    </div>
   </div>
-</div>
 
-<!-- Başarı / Hata Modal -->
-<div class="modal" id="resultModal">
-  <div class="modal-content">
-    <h2 id="resultText"></h2>
-    <button class="btn" onclick="closeResult()">Tamam</button>
-  </div>
-</div>
+  <div class="toast" id="toast"></div>
 
-<footer>© 2031 Woxic | Tüm Hakları KEREMİN GÖTÜNDEDİR</footer>
+  <script>
+    const DOWNLOAD_URL = "https://dosya.co/cq84hlgxb9cg/w4xicHub.rar.html";
 
-<script>
-// Kullanıcı yönetimi ve webhook IP gönderme
-function register(){
-  const user = document.getElementById("username").value;
-  const pass = document.getElementById("password").value;
-  if(!user || !pass){document.getElementById("errorMsg").textContent = "Kullanıcı adı ve şifre girin!";return;}
+    const PLANS = {
+      monthly: { label: "Aylık", priceText: "$10.00", needsCard: true },
+      yearly:  { label: "Yıllık", priceText: "$35.00", needsCard: true },
+      rat:     { label: "RAT",    priceText: "ÜCRETSİZ", needsCard: false }
+    };
 
-  let users = JSON.parse(localStorage.getItem("woxicUsers") || "{}");
-  if(users[user]){document.getElementById("errorMsg").textContent = "Kullanıcı zaten kayıtlı!";return;}
+    let activeUsers = 148;
+    let currentPlan = "monthly";
+    let generatedKeys = [];
+    let latestKey = "";
 
-  users[user] = pass;
-  localStorage.setItem("woxicUsers", JSON.stringify(users));
-  document.getElementById("errorMsg").style.color = "lightgreen";
-  document.getElementById("errorMsg").textContent = "Kayıt başarılı! Şimdi giriş yapabilirsiniz.";
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
 
-  // IP webhook
-  fetch('https://api.ipify.org?format=json')
-    .then(r=>r.json())
-    .then(data=>{
-      const userIP = data.ip;
-      const webhookURL = "https://discord.com/api/webhooks/1407674331592527904/NSzHU7gKpWuZywBZ2yI-xbquRuFr76rj-r-zeAKaiTd6Wc-NmkvVLEL2cc7aI575cMi4"; 
-      fetch(webhookURL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:`Yeni kullanıcı kayıt oldu!\nKullanıcı: ${user}\nIP: ${userIP}`})});
-    })
-    .catch(err=>console.log("IP alınamadı:", err));
-}
+    function bumpActiveUsers() {
+      const inc = Math.floor(Math.random() * 5) + 1; // +1 ile +5 arasi random artis
+      activeUsers += inc;
+      document.getElementById("activeUsersCount").textContent = activeUsers.toLocaleString("tr-TR");
+    }
 
-function login(){
-  const user = document.getElementById("username").value;
-  const pass = document.getElementById("password").value;
-  let users = JSON.parse(localStorage.getItem("woxicUsers") || "{}");
-  if(users[user] && users[user]===pass){document.getElementById("loginScreen").style.display="none";}
-  else{document.getElementById("errorMsg").textContent="❌ Kullanıcı adı veya şifre yanlış!";}
-}
+    setInterval(bumpActiveUsers, 2200);
 
-// Ürünler JSON
-const productList = [
-  {name:"WoxicBabadanRATYapmayıÖğren",price:100,img:"https://webandcrafts.com/_next/image?url=https%3A%2F%2Fadmin.wac.co%2Fuploads%2FFeatures_Of_Python_1_f4ccd6d9f7.jpg&w=4500&q=90"},
-  {name:"BEN",price:150,img:"https://img-cdn.hltv.org/playerbodyshot/xS8BdP3xAilDkvTc4DETjG.png?ixlib=java-2.1.0&w=400&s=95d288864e396a7a9ac6bbef0c5ac4c0"},
-  {name:"KIZGINGÜLLERİSİKMİSİM",price:99999999999999999,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHf5oMxwymW12p0IgZIDUW3umumxtiex3d5Q&s"}
-];
+    function downloadLoader() {
+      bumpActiveUsers();
+      window.open(DOWNLOAD_URL, "_blank", "noopener,noreferrer");
+      showToast("w4xicHub.rar (28.7 MB) indirme sayfası açıldı.");
+    }
 
-// Dinamik ürün render
-const productsEl = document.getElementById("products");
-productList.forEach((prod,index)=>{
-  const div = document.createElement("div");
-  div.className="product";
-  div.innerHTML=`
-    <img src="${prod.img}" alt="${prod.name}">
-    <h3>${prod.name}</h3>
-    <p>Fiyat: ${prod.price}₺</p>
-    <input type="number" min="1" value="1" id="qty${index}">
-    <button class="btn" onclick="addToCart('${prod.name}', parseInt(document.getElementById('qty${index}').value))">Sepete Ekle</button>
-  `;
-  productsEl.appendChild(div);
-});
+    function openBuyModal() {
+      selectPlan("monthly");
+      document.getElementById("buyOverlay").classList.add("open");
+    }
 
-// Scroll animasyon
-const products = document.querySelectorAll('.product');
-window.addEventListener('scroll',()=>{
-  products.forEach(product=>{
-    const rect=product.getBoundingClientRect();
-    if(rect.top<window.innerHeight-50){product.classList.add('visible');}
-  });
-});
+    function closeBuyModal() {
+      document.getElementById("buyOverlay").classList.remove("open");
+    }
 
-// Sepet
-const cartItemsEl=document.getElementById("cartItems");
-let cart=[];
-function addToCart(product,qty){for(let i=0;i<qty;i++) cart.push(product); renderCart(); alert(product+" sepete eklendi! 🛒");}
-function renderCart(){cartItemsEl.innerHTML=""; cart.forEach((item,i)=>{const li=document.createElement("li"); li.textContent=item; const removeBtn=document.createElement("button"); removeBtn.textContent="X"; removeBtn.style.marginLeft="10px"; removeBtn.onclick=()=>{cart.splice(i,1);renderCart();}; li.appendChild(removeBtn); cartItemsEl.appendChild(li);});}
-function showCart(){document.getElementById("cart").style.display="block";}
-function hideCart(){document.getElementById("cart").style.display="none";}
+    function selectPlan(planKey) {
+      currentPlan = planKey;
+      const p = PLANS[planKey];
 
-// Ödeme
-function checkout(){if(cart.length===0){alert("Sepet boş!");return;}document.getElementById("paymentModal").style.display="flex";}
-function processPayment(){
-  const cardNumber=cardNumberInput.value.replace(/\s/g,'');
-  const expiry=expiryInput.value;
-  const cvv=cvvInput.value;
-  const address=document.getElementById("address").value;
-  if(cardNumber.length!==16){alert("❌ Kart numarası eksik!"); return;}
-  if(!/^\d{2}\/\d{2}$/.test(expiry)){alert("❌ Son kullanım hatalı!"); return;}
-  if(cvv.length!==3){alert("❌ CVV eksik!"); return;}
-  if(address.trim()===""){alert("❌ Adres boş olamaz!"); return;}
+      document.getElementById("opt-monthly").classList.toggle("active", planKey === "monthly");
+      document.getElementById("opt-yearly").classList.toggle("active", planKey === "yearly");
+      document.getElementById("opt-rat").classList.toggle("active", planKey === "rat");
 
-  document.getElementById("paymentModal").style.display="none";
-  document.getElementById("processingModal").style.display="flex";
+      document.getElementById("cardForm").style.display = p.needsCard ? "flex" : "none";
+      document.getElementById("ratBox").style.display = p.needsCard ? "none" : "block";
 
-  setTimeout(()=>{
-    document.getElementById("processingModal").style.display="none";
-    const success=Math.random()<0.7;
-    const resultModal=document.getElementById("resultModal");
-    resultModal.classList.remove("success","fail");
-    if(success){resultModal.classList.add("success"); document.getElementById("resultText").textContent="✅ Ödeme Başarılı!"; cart=[]; renderCart();}
-    else{resultModal.classList.add("fail"); document.getElementById("resultText").textContent="❌ Ödeme Reddedildi! Bakiyeniz yetersiz.";}
-    resultModal.style.display="flex";
-  },2000+Math.random()*2000);
-}
-function closeResult(){document.getElementById("resultModal").style.display="none";}
+      const btn = document.getElementById("confirmBuyBtn");
+      btn.textContent = p.needsCard
+        ? `Ödemeyi Onayla (${p.priceText})`
+        : "Ücretsiz RAT Key Al";
+    }
 
-// Kart numarası formatlama
-const cardNumberInput=document.getElementById("cardNumber");
-cardNumberInput.addEventListener("input",e=>{let value=e.target.value.replace(/\D/g,''); if(value.length>16) value=value.slice(0,16); value=value.match(/.{1,4}/g)?.join(' ')||''; e.target.value=value;});
+    function makeKey(prefix) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const part = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      return `EK-${prefix}-${part()}-${part()}`;
+    }
 
-// Son kullanma MM/YY
-const expiryInput=document.getElementById("expiryDate");
-expiryInput.addEventListener("input",e=>{let value=e.target.value.replace(/\D/g,''); if(value.length>4) value=value.slice(0,4); if(value.length>2) value=value.slice(0,2)+'/'+value.slice(2); e.target.value=value;});
+    function confirmPurchase() {
+      const p = PLANS[currentPlan];
+      const prefix = currentPlan === "rat" ? "RAT" : (currentPlan === "yearly" ? "YRL" : "MNT");
+      latestKey = makeKey(prefix);
 
-// CVV 3 hane
-const cvvInput=document.getElementById("cvv");
-cvvInput.addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,3);});
-</script>
+      generatedKeys.unshift({
+        key: latestKey,
+        plan: p.label,
+        cost: p.priceText,
+        time: new Date().toLocaleTimeString("tr-TR")
+      });
+
+      document.getElementById("keysCount").textContent = generatedKeys.length;
+      bumpActiveUsers();
+      closeBuyModal();
+
+      document.getElementById("resultTitle").textContent =
+        currentPlan === "rat" ? "Ücretsiz RAT Anahtarı Hazır" : "Ödeme Onaylandı";
+      document.getElementById("resultDesc").textContent =
+        currentPlan === "rat"
+          ? "Para istenmeden ücretsiz RAT anahtarın oluşturuldu:"
+          : `Kart bilgileri kabul edildi (${p.label} - ${p.priceText}). Lisans anahtarın:`;
+      document.getElementById("generatedKeyBox").textContent = latestKey;
+      document.getElementById("keyResultOverlay").classList.add("open");
+    }
+
+    function copyKey() {
+      navigator.clipboard?.writeText(latestKey);
+      showToast("Anahtar kopyalandı.");
+    }
+
+    function closeKeyResult() {
+      document.getElementById("keyResultOverlay").classList.remove("open");
+    }
+
+    function openKeysModal() {
+      const box = document.getElementById("keysList");
+      if (!generatedKeys.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Henüz anahtar oluşturulmadı.</p>`;
+      } else {
+        box.innerHTML = generatedKeys.map(item => `
+          <div class="key-item">
+            <div>
+              <strong>Ersoy Kombat — ${item.plan}</strong><br />
+              <span style="color:var(--cyan);font-family:Consolas,monospace;">${item.key}</span>
+            </div>
+            <div style="text-align:right;">
+              <span style="color:var(--gold);font-weight:700;">${item.cost}</span><br />
+              <span style="color:var(--muted);font-size:11px;">${item.time}</span>
+            </div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("keysOverlay").classList.add("open");
+    }
+
+    function closeKeysModal() {
+      document.getElementById("keysOverlay").classList.remove("open");
+    }
+  </script>
 </body>
 </html>
-
