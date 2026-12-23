@@ -3,695 +3,541 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ERSOY KOMBAT // CHEAT & LOADER HUB</title>
+  <title>VERGİDEN KAÇIŞ — Backrooms 3D</title>
   <style>
     :root {
-      --bg: #07090d;
-      --panel: #0e131a;
-      --panel-2: #141c26;
-      --line: #243040;
-      --red: #ff2e4c;
-      --red-dim: rgba(255, 46, 76, 0.16);
-      --cyan: #00e5ff;
-      --cyan-dim: rgba(0, 229, 255, 0.14);
-      --gold: #f5b935;
-      --green: #16db65;
-      --text: #eef3f8;
-      --muted: #8b99ab;
+      --bg: #0b0a07; --panel: rgba(18, 16, 12, .9); --border: rgba(245, 224, 155, .24);
+      --accent: #eab308; --text: #f5f2e7; --muted: #b8b098;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    * { box-sizing: border-box; user-select: none; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; }
+    #fxVignette { position: fixed; inset: 0; pointer-events: none; z-index: 8; background: radial-gradient(circle at center, transparent 48%, rgba(0,0,0,.78) 100%); }
+    #fxGrain { position: fixed; inset: 0; pointer-events: none; z-index: 9; opacity: .09; background-image: radial-gradient(rgba(255,255,255,.35) 1px, transparent 0); background-size: 3px 3px; mix-blend-mode: overlay; }
+    #fxScan { position: fixed; inset: 0; pointer-events: none; z-index: 10; opacity: 0; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 2px, transparent 2px 5px); }
+    #hud {
+      position: fixed; top: 14px; left: 14px; z-index: 15; display: none; gap: 12px; align-items: center;
+      background: var(--panel); border: 1px solid var(--border); padding: 10px 14px; border-radius: 10px;
+      backdrop-filter: blur(8px); font-size: 13px; flex-wrap: wrap;
     }
-
-    body {
-      background:
-        radial-gradient(circle at 20% 10%, rgba(255, 46, 76, 0.16), transparent 36%),
-        radial-gradient(circle at 82% 18%, rgba(0, 229, 255, 0.10), transparent 34%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.015) 0px,
-        rgba(255, 255, 255, 0.015) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      pointer-events: none;
-      z-index: 50;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 9, 13, 0.88);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      font-size: 18px;
-    }
-
-    .brand-tag {
-      background: var(--red);
-      color: #fff;
-      font-size: 10px;
-      padding: 3px 7px;
-      border-radius: 3px;
-      letter-spacing: 1px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 6px;
-      font-weight: 700;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: var(--red);
-      color: #fff;
-      padding: 10px 16px;
-      font-size: 13px;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.9;
-    }
-
-    .btn-ghost {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-      padding: 10px 14px;
-      font-size: 13px;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .container {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 30px 20px 60px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, rgba(255, 46, 76, 0.14), rgba(14, 19, 26, 0.96) 50%, rgba(0, 229, 255, 0.08));
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 26px;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .hero h1 {
-      font-size: clamp(24px, 3.8vw, 36px);
-      line-height: 1.15;
-      margin-bottom: 8px;
-    }
-
-    .hero h1 span {
-      color: var(--red);
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 620px;
-      line-height: 1.5;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 24px;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .game-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 4px;
-      background: var(--red-dim);
-      color: var(--red);
-      letter-spacing: 0.8px;
-    }
-
-    .status-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 4px;
-      background: rgba(22, 219, 101, 0.15);
-      color: var(--green);
-    }
-
-    .card h2 {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-
-    .features {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 20px;
-      font-size: 13px;
-      color: #d2dce8;
-    }
-
-    .features li::before {
-      content: "▸ ";
-      color: var(--red);
-      font-weight: bold;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      flex-wrap: wrap;
-    }
-
-    .price-info {
-      font-size: 13px;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 40;
-    }
-
-    .overlay.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .modal-head h3 {
-      font-size: 18px;
-    }
-
-    .close-btn {
-      background: var(--panel-2);
-      color: var(--text);
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      font-size: 15px;
-    }
-
-    .plan-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .plan-opt {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px 10px;
-      text-align: center;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .plan-opt.active {
-      border-color: var(--red);
-      background: var(--red-dim);
-    }
-
-    .plan-opt strong {
-      font-size: 14px;
-    }
-
-    .plan-opt span {
-      font-size: 12px;
-      color: var(--gold);
-    }
-
-    .plan-opt.rat-opt span {
-      color: var(--green);
-    }
-
-    .card-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    input {
-      width: 100%;
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 13px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: var(--cyan);
-    }
-
-    .free-box {
-      background: rgba(22, 219, 101, 0.1);
-      border: 1px solid rgba(22, 219, 101, 0.4);
-      color: var(--green);
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-
-    .key-box {
-      background: #05070a;
-      border: 1px dashed var(--cyan);
-      color: var(--cyan);
-      padding: 12px;
-      border-radius: 8px;
-      font-family: Consolas, monospace;
-      font-size: 13px;
-      text-align: center;
-      margin: 14px 0;
-      word-break: break-all;
-    }
-
-    .key-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 12.5px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--panel-2);
-      border: 1px solid var(--cyan);
-      color: var(--text);
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      z-index: 60;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.25s ease;
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
+    .bar { width: 105px; height: 8px; background: #262218; border-radius: 99px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, #fef08a); width: 100%; }
+    #cross { position: fixed; inset: 0; pointer-events: none; z-index: 14; display: none; place-items: center; }
+    #cross::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,248,220,.9); box-shadow: 0 0 10px rgba(0,0,0,.9); }
+    #prompt { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 15; display: none; background: var(--panel); border: 1px solid var(--accent); padding: 8px 16px; border-radius: 8px; font-size: 14px; }
+    .screen { position: fixed; inset: 0; z-index: 25; display: grid; place-items: center; background: radial-gradient(circle at top, rgba(66,54,24,.45), rgba(6,6,5,.95)); backdrop-filter: blur(6px); }
+    .card { width: min(820px, 95vw); max-height: 92vh; overflow: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 26px; box-shadow: 0 28px 90px rgba(0,0,0,.75); }
+    .topRow { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 30px; letter-spacing: .06em; color: #fde047; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; margin: 18px 0; flex-wrap: wrap; }
+    .tab { background: #1a1710; color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .tab.active { background: #3b3011; color: #fef08a; border-color: var(--accent); }
+    .panel { display: none; gap: 14px; flex-direction: column; }
+    .panel.active { display: flex; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .box { background: rgba(12, 11, 8, .75); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .box label { font-size: 12px; color: var(--muted); }
+    .toggleRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+    .toggleRow input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+    .roster { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 11px; padding: 4px 8px; border-radius: 999px; background: #262012; border: 1px solid var(--border); color: #fef08a; }
+    input[type="file"], input[type="range"], select { width: 100%; accent-color: var(--accent); color: var(--text); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    button.primary { background: linear-gradient(135deg, #ca8a04, #ef4444); color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    button.sec { background: #1d1a13; color: var(--text); border: 1px solid var(--border); padding: 11px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .badge { font-size: 11px; color: #fde047; opacity: .92; }
+    #jumpscare { position: fixed; inset: 0; z-index: 40; display: none; place-items: center; background: #050000; overflow: hidden; }
+    #jumpscare img { width: 100vw; height: 100vh; object-fit: contain; filter: contrast(1.25) saturate(1.15); animation: jsShake .06s infinite; }
+    @keyframes jsShake {
+      0% { transform: translate(0,0) scale(1.08); } 25% { transform: translate(-18px, 12px) scale(1.16); }
+      50% { transform: translate(16px, -14px) scale(1.12); } 75% { transform: translate(-12px, -9px) scale(1.18); }
+      100% { transform: translate(14px, 10px) scale(1.09); }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <div class="brand">
-        <span>ERSOY KOMBAT</span>
-        <span class="brand-tag">CHEAT HUB</span>
-      </div>
-      <div class="nav-actions">
-        <div class="pill"><span class="dot"></span> Aktif: <strong id="activeUsersCount" style="color:var(--cyan)">148</strong></div>
-        <button class="btn-ghost" onclick="openKeysModal()">Anahtarlarım (<span id="keysCount">0</span>)</button>
-        <button class="btn-primary" onclick="downloadLoader()">İndir</button>
-      </div>
-    </div>
-  </header>
+  <div id="fxVignette"></div><div id="fxGrain"></div><div id="fxScan"></div>
+  <div id="hud">
+    <div><strong id="hudStatus">0/3 Fatura</strong> · <span id="hudTime">0.0s</span></div>
+    <div>Stamina <div class="bar"><i id="stamBar"></i></div></div>
+    <div>Bot: <strong id="botCountHud">1</strong> · Mesafe: <strong id="distVal">-</strong></div>
+    <div class="badge" id="exitHud">Çıkış: Kilitli</div>
+    <div class="badge" id="modeHud">NORMAL</div>
+  </div>
+  <div id="cross"></div>
+  <div id="prompt">E: Faturayı Topla</div>
+  <div id="jumpscare"><img id="jumpImg" src="image_e180d7.jpg" alt="Vergi Müfettişi" /></div>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <h1>ERSOY KOMBAT <span>CHEAT HUB</span></h1>
-        <p>
-          Enayi Ersoy Kombat FREE CHEAT 
-          <code>w4xicHub.rar - 28.7 MB</code> indirme sayfasına gidebilir veya Satın Al ile
-          Aylık, Yıllık ve ücretsiz RAT paketini seçebilirsin.
-        </p>
+  <div id="menu" class="screen">
+    <div class="card">
+      <div class="topRow">
+        <div>
+          <h1 id="menuTitle">VERGİDEN KAÇIŞ</h1>
+          <div class="sub" id="menuSub">Backrooms Level 0 · 3 faturayı topla, açılan çıkış kapısına koş.</div>
+        </div>
+        <div class="badge" id="audioStatus">MP3: Varsayılan Synth</div>
       </div>
-      <button class="btn-ghost" onclick="downloadLoader()">
-        <a href="https://dosya.co/cq84hlgxb9cg/w4xicHub.rar.html" target="_blank" style="color:inherit;text-decoration:none;">w4xicHub.rar - 28.7 MB</a>
-      </button>
-    </section>
-
-    <article class="card">
-      <div class="card-top">
-        <span class="game-badge">ERSOY KOMBAT</span>
-        <span class="status-badge">UNDETECTED</span>
+      <div class="tabs">
+        <button class="tab active" data-tab="play">Görev & Kadro</button>
+        <button class="tab" data-tab="stamina">Sınırsız Stamina</button>
+        <button class="tab" data-tab="audio">Sesler (.mp3)</button>
+        <button class="tab" data-tab="gfx">Grafik & Efekt</button>
       </div>
-      <h2>ERSOY KOMBAT // FULL MODULE</h2>
-      <p>
-        Ghost Rider ve Emrullah maçları için tam erişim paketi. Tek tıkla indirme veya paket seçimiyle lisans oluşturma.
-      </p>
-      <ul class="features">
-        <li>God Mode & Instant Skill Reset</li>
-        <li>Hitbox & Combo Assist Overlay</li>
-        <li>Aylık / Yıllık / RAT Paket Seçenekleri</li>
-      </ul>
-      <div class="card-footer">
-        <div class="price-info">Aylık $10 • Yıllık $35 • RAT Ücretsiz</div>
-        <div class="btn-row">
-          <button class="btn-ghost" onclick="downloadLoader()">İndir</button>
-          <button class="btn-primary" onclick="openBuyModal()">Satın Al</button>
+      <div id="tab-play" class="panel active">
+        <div class="grid2">
+          <div class="box">
+            <label>Kovalayan Görselleri (Birden Fazla PNG/JPG Seç)</label>
+            <input id="botFiles" type="file" accept="image/*" multiple />
+            <div class="roster" id="rosterChips"></div>
+          </div>
+          <div class="box">
+            <label>Zorluk Modu</label>
+            <select id="diffSel">
+              <option value="easy">Stajyer (Kolay)</option>
+              <option value="normal" selected>Müfettiş (Normal)</option>
+              <option value="hard">Baskın (Zor)</option>
+              <option value="10x">10X ZOR MOD (Çoklu Bot + Hiper Hız)</option>
+            </select>
+            <span class="badge" id="diffDesc">Standart hız ve tek kovalayan.</span>
+          </div>
         </div>
       </div>
-    </article>
-  </main>
-
-  <!-- Paket & Ödeme Modalı -->
-  <div class="overlay" id="buyOverlay">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Ersoy Kombat Paket Seçimi</h3>
-        <button class="close-btn" onclick="closeBuyModal()">✕</button>
-      </div>
-
-      <div class="plan-grid">
-        <button class="plan-opt active" id="opt-monthly" onclick="selectPlan('monthly')">
-          <strong>Aylık</strong>
-          <span>$10.00</span>
-        </button>
-        <button class="plan-opt" id="opt-yearly" onclick="selectPlan('yearly')">
-          <strong>Yıllık</strong>
-          <span>$35.00</span>
-        </button>
-        <button class="plan-opt rat-opt" id="opt-rat" onclick="selectPlan('rat')">
-          <strong>RAT</strong>
-          <span>Ücretsiz</span>
-        </button>
-      </div>
-
-      <div class="card-form" id="cardForm">
-        <input type="text" id="cardNumber" placeholder="Kart Numarası (Ne yazarsan kabul eder)" />
-        <div class="form-row">
-          <input type="text" id="cardExpiry" placeholder="AA/YY" />
-          <input type="text" id="cardCvc" placeholder="CVC" />
+      <div id="tab-stamina" class="panel">
+        <div class="box">
+          <div class="toggleRow">
+            <div><strong>Sınırsız Stamina</strong><div class="sub">Açarsan Shift ile kesintisiz koşarsın.</div></div>
+            <input id="infStaminaChk" type="checkbox" />
+          </div>
         </div>
-        <input type="text" id="cardHolder" placeholder="Kart Üzerindeki İsim" />
       </div>
-
-      <div class="free-box" id="ratBox" style="display:none;">
-        <strong>RAT</strong> seçildi — ücret istenmez. Onayla dediğinde doğrudan ücretsiz lisans anahtarı oluşturulur.
+      <div id="tab-audio" class="panel">
+        <div class="grid2">
+          <div class="box"><label>Kovalama Müziği (.mp3)</label><input id="chaseMp3" type="file" accept="audio/mpeg,audio/*" /><span class="badge" id="chaseMp3Name">Seçilmedi</span></div>
+          <div class="box"><label>Jumpscare Sesi (.mp3)</label><input id="catchMp3" type="file" accept="audio/mpeg,audio/*" /><span class="badge" id="catchMp3Name">Seçilmedi</span></div>
+          <div class="box"><label>Ortam Uğultusu (.mp3)</label><input id="ambMp3" type="file" accept="audio/mpeg,audio/*" /><span class="badge" id="ambMp3Name">Seçilmedi</span></div>
+          <div class="box"><label>Ses Seviyesi: <span id="volLbl">70%</span></label><input id="volRange" type="range" min="0" max="100" value="70" /></div>
+        </div>
       </div>
-
-      <button class="btn-primary" id="confirmBuyBtn" style="width:100%;" onclick="confirmPurchase()">
-        Ödemeyi Onayla ($10.00)
-      </button>
-    </div>
-  </div>
-
-  <!-- Key Sonuç Modalı -->
-  <div class="overlay" id="keyResultOverlay">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="resultTitle">Lisans Oluşturuldu</h3>
-        <button class="close-btn" onclick="closeKeyResult()">✕</button>
+      <div id="tab-gfx" class="panel">
+        <div class="grid2">
+          <div class="box"><label>Çözünürlük Ölçeği</label><select id="dprSel"><option value="0.75">Performans (0.75x)</option><option value="1" selected>Dengeli (1.0x)</option><option value="1.5">Yüksek (1.5x)</option></select></div>
+          <div class="box"><label>Sis Yoğunluğu: <span id="fogLbl">0.045</span></label><input id="fogRange" type="range" min="20" max="100" value="45" /></div>
+          <div class="box"><label>Efekt Modu</label><select id="fxSel"><option value="both" selected>Grain + Vignette</option><option value="crt">CRT Scanline + Vignette</option><option value="clean">Temiz</option></select></div>
+        </div>
       </div>
-      <p id="resultDesc" style="font-size:13px;color:var(--muted);"></p>
-      <div class="key-box" id="generatedKeyBox"></div>
-      <div style="display:flex;gap:10px;">
-        <button class="btn-primary" style="flex:1;" onclick="copyKey()">Key Kopyala</button>
-        <button class="btn-ghost" onclick="closeKeyResult()">Kapat</button>
+      <div class="actions">
+        <button class="primary" id="startBtn">Kaçışı Başlat</button>
+        <button class="sec" id="testAudioBtn">MP3 Test Et</button>
       </div>
     </div>
   </div>
 
-  <!-- Anahtarlarım Modalı -->
-  <div class="overlay" id="keysOverlay">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Oluşturulan Anahtarlar</h3>
-        <button class="close-btn" onclick="closeKeysModal()">✕</button>
-      </div>
-      <div id="keysList" style="max-height:280px;overflow:auto;"></div>
-    </div>
-  </div>
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js";
 
-  <div class="toast" id="toast"></div>
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active"); document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+      };
+    });
 
-  <script>
-    const DOWNLOAD_URL = "https://dosya.co/cq84hlgxb9cg/w4xicHub.rar.html";
+    const DIFF_PRESETS = {
+      easy:   { label: "KOLAY",  speedMult: 0.75, botCount: 1, catchDist: 1.75, desc: "Tek bot, BFS rota takibi, düşük hız." },
+      normal: { label: "NORMAL", speedMult: 1.02, botCount: 1, catchDist: 1.90, desc: "Standart müfettiş hızı ve akıllı rota." },
+      hard:   { label: "ZOR",    speedMult: 1.30, botCount: 2, catchDist: 2.05, desc: "2 kovalayan, her koridordan sıkıştırır." },
+      "10x":  { label: "10X ZOR",speedMult: 2.10, botCount: 5, catchDist: 2.40, desc: "5 kovalayan + 2.1x hız + kesintisiz BFS baskını." }
+    };
+    const diffSel = document.getElementById("diffSel");
+    const diffDesc = document.getElementById("diffDesc");
+    const syncDiffDesc = () => { diffDesc.textContent = DIFF_PRESETS[diffSel.value].desc; };
+    diffSel.onchange = syncDiffDesc; syncDiffDesc();
 
-    const PLANS = {
-      monthly: { label: "Aylık", priceText: "$10.00", needsCard: true },
-      yearly:  { label: "Yıllık", priceText: "$35.00", needsCard: true },
-      rat:     { label: "RAT",    priceText: "ÜCRETSİZ", needsCard: false }
+    // 24x24 Grid (her hücre 4m -> 96x96m Backrooms)
+    const GRID_N = 24, CELL = 4, HALF = (GRID_N * CELL) / 2;
+    const MAP = [
+      "########################",
+      "#..#.......#......#....#",
+      "#..#.#####.#.####.#.##.#",
+      "#..#.....#...#..#....#.#",
+      "#.######.#####..####.#.#",
+      "#......#.....#.....#...#",
+      "#.####.#####.#####.###.#",
+      "#.#..#.....#.....#.....#",
+      "#.#..#####.#.###.#.#####",
+      "#.#......#.#.#...#.....#",
+      "#.######.#.#.#.#####.#.#",
+      "#........#...#.....#.#.#",
+      "#.#####.####.#####.#.#.#",
+      "#.#...#......#.....#...#",
+      "#.#.#.########.#######.#",
+      "#...#..........#.......#",
+      "#.############.#.#####.#",
+      "#.#..........#.#.#...#.#",
+      "#.#.########.#.#.#.#.#.#",
+      "#.#........#.#...#.#...#",
+      "#.########.#.#####.###.#",
+      "#..........#...........#",
+      "#.######.#####.#####.###",
+      "########################"
+    ];
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x282213);
+    scene.fog = new THREE.FogExp2(0x282213, 0.045);
+
+    const camera = new THREE.PerspectiveCamera(76, innerWidth / innerHeight, 0.1, 140);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+    document.body.appendChild(renderer.domElement);
+
+    function makeCarpetTex() {
+      const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+      const g = cv.getContext("2d"); g.fillStyle = "#8d7946"; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 8000; i++) { g.fillStyle = Math.random() > .5 ? "rgba(38,30,10,.24)" : "rgba(255,244,195,.15)"; g.fillRect(Math.random()*256, Math.random()*256, 2, 2); }
+      const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(24, 24); t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+    function makeWallpaperTex() {
+      const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+      const g = cv.getContext("2d"); g.fillStyle = "#bea45c"; g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = "rgba(88,70,26,.25)"; g.lineWidth = 3;
+      for (let x = 12; x < 256; x += 24) { g.beginPath(); g.moveTo(x,0); g.lineTo(x,256); g.stroke(); }
+      g.fillStyle = "#3a2f16"; g.fillRect(0, 0, 256, 18); g.fillStyle = "#4d3f1e"; g.fillRect(0, 220, 256, 36);
+      const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+    function makeCeilingTex() {
+      const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+      const g = cv.getContext("2d"); g.fillStyle = "#574e36"; g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = "#262114"; g.lineWidth = 6; g.strokeRect(3,3,250,250);
+      g.fillStyle = "#fff7d6"; g.fillRect(42, 82, 172, 92);
+      const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(20, 20); t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(HALF*2, HALF*2), new THREE.MeshStandardMaterial({ map: makeCarpetTex(), roughness: 0.94 }));
+    floor.rotation.x = -Math.PI / 2; scene.add(floor);
+    const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(HALF*2, HALF*2), new THREE.MeshStandardMaterial({ map: makeCeilingTex(), emissive: 0x3b331b, emissiveIntensity: 0.5, side: THREE.DoubleSide }));
+    ceiling.rotation.x = Math.PI / 2; ceiling.position.y = 4.8; scene.add(ceiling);
+
+    scene.add(new THREE.AmbientLight(0xe0ca8a, 0.58));
+    const spot = new THREE.SpotLight(0xfff5d6, 36, 46, Math.PI / 5, 0.58, 1.3);
+    camera.add(spot); camera.add(spot.target); spot.target.position.set(0, 0, -1); scene.add(camera);
+
+    const wallGeo = new THREE.BoxGeometry(CELL, 4.8, CELL);
+    const wallMat = new THREE.MeshStandardMaterial({ map: makeWallpaperTex(), roughness: 0.84 });
+    const wallBoxes = [];
+    function cellToWorld(gx, gz) { return [ -HALF + gx * CELL + CELL/2, -HALF + gz * CELL + CELL/2 ]; }
+    function worldToCell(x, z) {
+      return [
+        Math.max(0, Math.min(GRID_N-1, Math.floor((x + HALF) / CELL))),
+        Math.max(0, Math.min(GRID_N-1, Math.floor((z + HALF) / CELL)))
+      ];
+    }
+
+    for (let z = 0; z < GRID_N; z++) {
+      for (let x = 0; x < GRID_N; x++) {
+        if (MAP[z][x] !== "#") continue;
+        const [wx, wz] = cellToWorld(x, z);
+        const m = new THREE.Mesh(wallGeo, wallMat);
+        m.position.set(wx, 2.4, wz); scene.add(m);
+        wallBoxes.push(new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(wx, 2.4, wz), new THREE.Vector3(CELL, 4.8, CELL)));
+      }
+    }
+
+    // BFS Rota Bulucu (en kısa açık yol)
+    function findNextWaypoint(startWorld, targetWorld) {
+      const [sx, sz] = worldToCell(startWorld.x, startWorld.z);
+      const [tx, tz] = worldToCell(targetWorld.x, targetWorld.z);
+      if (sx === tx && sz === tz) return [targetWorld.x, targetWorld.z];
+
+      const prev = new Int16Array(GRID_N * GRID_N).fill(-1);
+      const q = [sz * GRID_N + sx];
+      prev[sz * GRID_N + sx] = sz * GRID_N + sx;
+      const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+      let found = -1;
+
+      for (let head = 0; head < q.length; head++) {
+        const cur = q[head];
+        const cx = cur % GRID_N, cz = (cur / GRID_N) | 0;
+        if (cx === tx && cz === tz) { found = cur; break; }
+        for (const [dx, dz] of dirs) {
+          const nx = cx + dx, nz = cz + dz;
+          if (nx < 0 || nz < 0 || nx >= GRID_N || nz >= GRID_N) continue;
+          if (MAP[nz][nx] === "#") continue;
+          const ni = nz * GRID_N + nx;
+          if (prev[ni] !== -1) continue;
+          prev[ni] = cur; q.push(ni);
+        }
+      }
+      if (found === -1) return [targetWorld.x, targetWorld.z];
+      let step = found;
+      while (prev[step] !== step && prev[step] !== (sz * GRID_N + sx)) step = prev[step];
+      return cellToWorld(step % GRID_N, (step / GRID_N) | 0);
+    }
+
+    // Faturalar + Açılan Çıkış Kapısı
+    const docCells = [[1,1], [22,1], [1,22]];
+    const docs = docCells.map(([gx,gz]) => {
+      const [wx, wz] = cellToWorld(gx, gz);
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.25, 0.16), new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xfacc15, emissiveIntensity: 0.5 }));
+      mesh.position.set(wx, 1.3, wz); scene.add(mesh);
+      return { mesh, collected: false };
+    });
+
+    const [exX, exZ] = cellToWorld(22, 22);
+    const exitMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, emissive: 0x7f1d1d, emissiveIntensity: 0.45 });
+    const exitDoor = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.6, 0.8), exitMat);
+    exitDoor.position.set(exX, 1.8, exZ); scene.add(exitDoor);
+    const exitBeacon = new THREE.PointLight(0xef4444, 6, 12);
+    exitBeacon.position.set(exX, 3.1, exZ); scene.add(exitBeacon);
+
+    // Çoklu PNG Kadro
+    const jumpImg = document.getElementById("jumpImg");
+    const rosterChips = document.getElementById("rosterChips");
+    const textures = [];
+    function cleanImageToTexture(url, label) {
+      const im = new Image(); im.crossOrigin = "anonymous";
+      im.onload = () => {
+        const cv = document.createElement("canvas"); cv.width = cv.height = 512;
+        const g = cv.getContext("2d"); g.drawImage(im, 0, 0, 512, 512);
+        try {
+          const d = g.getImageData(0, 0, 512, 512), px = d.data, vis = new Uint8Array(512*512);
+          const isBg = i => Math.max(px[i],px[i+1],px[i+2]) - Math.min(px[i],px[i+1],px[i+2]) < 24 && Math.min(px[i],px[i+1],px[i+2]) > 135;
+          const q = [];
+          for (let x = 0; x < 512; x++) q.push(x, 511*512+x);
+          for (let y = 0; y < 512; y++) q.push(y*512, y*512+511);
+          while (q.length) {
+            const p = q.pop(); if (vis[p]) continue; vis[p] = 1;
+            const idx = p*4; if (!isBg(idx)) continue; px[idx+3] = 0;
+            const x = p&511, y = p>>9;
+            if (x>0) q.push(p-1); if (x<511) q.push(p+1); if (y>0) q.push(p-512); if (y<511) q.push(p+512);
+          }
+          g.putImageData(d, 0, 0);
+        } catch (_) {}
+        const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+        textures.push({ tex, url, label });
+        rosterChips.innerHTML = textures.map((t, i) => `<span class="chip">#${i+1} ${t.label}</span>`).join("");
+        bots.forEach((b, i) => { b.mat.map = textures[i % textures.length].tex; b.mat.needsUpdate = true; });
+        jumpImg.src = textures[0].url;
+      };
+      im.src = url;
+    }
+
+    const botCells = [[21,2], [2,21], [11,11], [21,11], [11,21]];
+    const bots = botCells.map(([gx,gz], idx) => {
+      const [wx, wz] = cellToWorld(gx, gz);
+      const group = new THREE.Group();
+      const mat = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide, alphaTest: 0 });
+      const plane = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 3.2), mat); plane.position.y = 1.6; group.add(plane);
+      const light = new THREE.PointLight(0xff2b2b, 7, 11, 1.8); light.position.set(0, 2.4, 0); group.add(light);
+      scene.add(group);
+      return { group, mat, pos: new THREE.Vector3(wx, 0, wz), spawn: [wx, wz], active: idx === 0, phase: idx * 1.4, pathTimer: 0, wp: [wx, wz] };
+    });
+
+    cleanImageToTexture("image_e180d7.jpg", "Varsayılan");
+    document.getElementById("botFiles").onchange = e => {
+      const files = [...(e.target.files || [])]; if (!files.length) return;
+      textures.length = 0;
+      files.forEach((f, i) => cleanImageToTexture(URL.createObjectURL(f), f.name.slice(0, 14) || `PNG-${i+1}`));
     };
 
-    let activeUsers = 148;
-    let currentPlan = "monthly";
-    let generatedKeys = [];
-    let latestKey = "";
+    // MP3 Ses
+    const audio = { chase: new Audio(), catch: new Audio(), amb: new Audio(), ctx: null, osc: null, gain: null, vol: 0.7 };
+    audio.chase.loop = true; audio.amb.loop = true;
+    function bindMp3(inputId, labelId, key) {
+      document.getElementById(inputId).onchange = e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        audio[key].src = URL.createObjectURL(f); audio[key].volume = audio.vol;
+        document.getElementById(labelId).textContent = f.name; document.getElementById("audioStatus").textContent = "MP3 Aktif";
+      };
+    }
+    bindMp3("chaseMp3", "chaseMp3Name", "chase"); bindMp3("catchMp3", "catchMp3Name", "catch"); bindMp3("ambMp3", "ambMp3Name", "amb");
+    const volRange = document.getElementById("volRange");
+    volRange.oninput = () => { audio.vol = volRange.value / 100; document.getElementById("volLbl").textContent = volRange.value + "%"; audio.chase.volume = audio.vol; audio.catch.volume = audio.vol; audio.amb.volume = audio.vol * 0.65; };
+    function ensureSynth() {
+      if (audio.ctx) return;
+      audio.ctx = new (AudioContext || webkitAudioContext)();
+      audio.osc = audio.ctx.createOscillator(); audio.gain = audio.ctx.createGain();
+      audio.osc.type = "sawtooth"; audio.osc.frequency.value = 52; audio.gain.gain.value = 0;
+      audio.osc.connect(audio.gain).connect(audio.ctx.destination); audio.osc.start();
+    }
+    document.getElementById("testAudioBtn").onclick = () => {
+      ensureSynth();
+      if (audio.chase.src) { audio.chase.currentTime = 0; audio.chase.play().catch(()=>{}); setTimeout(()=>audio.chase.pause(), 2500); }
+      else { audio.gain.gain.setTargetAtTime(audio.vol * 0.25, audio.ctx.currentTime, 0.05); setTimeout(() => audio.gain.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.1), 900); }
+    };
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.remove("show"), 2300);
+    // Grafik
+    document.getElementById("dprSel").onchange = e => renderer.setPixelRatio(Number(e.target.value));
+    const fogRange = document.getElementById("fogRange");
+    fogRange.oninput = () => { const v = Number(fogRange.value) / 1000; scene.fog.density = v; document.getElementById("fogLbl").textContent = v.toFixed(3); };
+    const fxScan = document.getElementById("fxScan"), fxGrain = document.getElementById("fxGrain"), fxVig = document.getElementById("fxVignette");
+    document.getElementById("fxSel").onchange = e => {
+      const v = e.target.value;
+      fxGrain.style.opacity = v === "both" ? ".09" : "0"; fxScan.style.opacity = v === "crt" ? ".42" : "0"; fxVig.style.display = v === "clean" ? "none" : "block";
+    };
+
+    // Oyun
+    const keys = {};
+    let yaw = 0, pitch = 0, velY = 0, grounded = true, stamina = 100, bob = 0;
+    let state = "menu", startTime = 0, collectedCount = 0, activePreset = DIFF_PRESETS.normal;
+    const [spX, spZ] = cellToWorld(1, 2);
+    const playerPos = new THREE.Vector3(spX, 1.7, spZ);
+
+    const menu = document.getElementById("menu"), hud = document.getElementById("hud"), cross = document.getElementById("cross"), promptEl = document.getElementById("prompt"), jumpscare = document.getElementById("jumpscare");
+    const infStaminaChk = document.getElementById("infStaminaChk");
+
+    function startRound() {
+      ensureSynth(); activePreset = DIFF_PRESETS[diffSel.value];
+      playerPos.set(spX, 1.7, spZ); yaw = 0; pitch = 0; velY = 0; grounded = true; stamina = 100; collectedCount = 0;
+      docs.forEach(d => { d.collected = false; d.mesh.visible = true; });
+      exitMat.color.setHex(0x991b1b); exitMat.emissive.setHex(0x7f1d1d); exitBeacon.color.setHex(0xef4444);
+      document.getElementById("exitHud").textContent = "Çıkış: Kilitli";
+      bots.forEach((b, i) => { b.active = i < activePreset.botCount; b.group.visible = b.active; b.pos.set(b.spawn[0], 0, b.spawn[1]); b.pathTimer = 0; });
+      startTime = performance.now(); state = "playing";
+      menu.style.display = "none"; hud.style.display = "flex"; cross.style.display = "grid"; jumpscare.style.display = "none";
+      document.getElementById("botCountHud").textContent = activePreset.botCount; document.getElementById("modeHud").textContent = activePreset.label;
+      if (audio.amb.src) audio.amb.play().catch(()=>{});
+      renderer.domElement.requestPointerLock();
     }
 
-    function bumpActiveUsers() {
-      const inc = Math.floor(Math.random() * 5) + 1; // +1 ile +5 arasi random artis
-      activeUsers += inc;
-      document.getElementById("activeUsersCount").textContent = activeUsers.toLocaleString("tr-TR");
-    }
-
-    setInterval(bumpActiveUsers, 2200);
-
-    function downloadLoader() {
-      bumpActiveUsers();
-      window.open(DOWNLOAD_URL, "_blank", "noopener,noreferrer");
-      showToast("w4xicHub.rar (28.7 MB) indirme sayfası açıldı.");
-    }
-
-    function openBuyModal() {
-      selectPlan("monthly");
-      document.getElementById("buyOverlay").classList.add("open");
-    }
-
-    function closeBuyModal() {
-      document.getElementById("buyOverlay").classList.remove("open");
-    }
-
-    function selectPlan(planKey) {
-      currentPlan = planKey;
-      const p = PLANS[planKey];
-
-      document.getElementById("opt-monthly").classList.toggle("active", planKey === "monthly");
-      document.getElementById("opt-yearly").classList.toggle("active", planKey === "yearly");
-      document.getElementById("opt-rat").classList.toggle("active", planKey === "rat");
-
-      document.getElementById("cardForm").style.display = p.needsCard ? "flex" : "none";
-      document.getElementById("ratBox").style.display = p.needsCard ? "none" : "block";
-
-      const btn = document.getElementById("confirmBuyBtn");
-      btn.textContent = p.needsCard
-        ? `Ödemeyi Onayla (${p.priceText})`
-        : "Ücretsiz RAT Key Al";
-    }
-
-    function makeKey(prefix) {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const part = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-      return `EK-${prefix}-${part()}-${part()}`;
-    }
-
-    function confirmPurchase() {
-      const p = PLANS[currentPlan];
-      const prefix = currentPlan === "rat" ? "RAT" : (currentPlan === "yearly" ? "YRL" : "MNT");
-      latestKey = makeKey(prefix);
-
-      generatedKeys.unshift({
-        key: latestKey,
-        plan: p.label,
-        cost: p.priceText,
-        time: new Date().toLocaleTimeString("tr-TR")
-      });
-
-      document.getElementById("keysCount").textContent = generatedKeys.length;
-      bumpActiveUsers();
-      closeBuyModal();
-
-      document.getElementById("resultTitle").textContent =
-        currentPlan === "rat" ? "Ücretsiz RAT Anahtarı Hazır" : "Ödeme Onaylandı";
-      document.getElementById("resultDesc").textContent =
-        currentPlan === "rat"
-          ? "Para istenmeden ücretsiz RAT anahtarın oluşturuldu:"
-          : `Kart bilgileri kabul edildi (${p.label} - ${p.priceText}). Lisans anahtarın:`;
-      document.getElementById("generatedKeyBox").textContent = latestKey;
-      document.getElementById("keyResultOverlay").classList.add("open");
-    }
-
-    function copyKey() {
-      navigator.clipboard?.writeText(latestKey);
-      showToast("Anahtar kopyalandı.");
-    }
-
-    function closeKeyResult() {
-      document.getElementById("keyResultOverlay").classList.remove("open");
-    }
-
-    function openKeysModal() {
-      const box = document.getElementById("keysList");
-      if (!generatedKeys.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Henüz anahtar oluşturulmadı.</p>`;
-      } else {
-        box.innerHTML = generatedKeys.map(item => `
-          <div class="key-item">
-            <div>
-              <strong>Ersoy Kombat — ${item.plan}</strong><br />
-              <span style="color:var(--cyan);font-family:Consolas,monospace;">${item.key}</span>
-            </div>
-            <div style="text-align:right;">
-              <span style="color:var(--gold);font-weight:700;">${item.cost}</span><br />
-              <span style="color:var(--muted);font-size:11px;">${item.time}</span>
-            </div>
-          </div>
-        `).join("");
+    document.getElementById("startBtn").onclick = startRound;
+    document.addEventListener("pointerlockchange", () => {
+      if (document.pointerLockElement !== renderer.domElement && state === "playing") {
+        state = "paused"; audio.chase.pause();
+        document.getElementById("menuTitle").textContent = "DURAKLATILDI"; document.getElementById("startBtn").textContent = "Devam Et"; menu.style.display = "grid";
       }
-      document.getElementById("keysOverlay").classList.add("open");
+    });
+    addEventListener("mousemove", e => { if (document.pointerLockElement !== renderer.domElement) return; yaw -= e.movementX * 0.0022; pitch = Math.max(-1.42, Math.min(1.42, pitch - e.movementY * 0.0022)); });
+    addEventListener("keydown", e => {
+      const k = e.key.toLowerCase(); keys[k] = true;
+      if (k === "f") spot.visible = !spot.visible;
+      if (k === " " && grounded && state === "playing") { velY = 0.22; grounded = false; }
+      if (k === "e" && state === "playing") {
+        for (const d of docs) if (!d.collected && d.mesh.position.distanceTo(playerPos) < 3.6) {
+          d.collected = true; d.mesh.visible = false; collectedCount++;
+          if (collectedCount >= 3) {
+            exitMat.color.setHex(0x16a34a); exitMat.emissive.setHex(0x15803d); exitBeacon.color.setHex(0x22c55e);
+            document.getElementById("exitHud").textContent = "Çıkış: AÇIK!";
+          }
+        }
+      }
+    });
+    addEventListener("keyup", e => keys[e.key.toLowerCase()] = false);
+
+    function hitsWall(pos, r = 0.62) {
+      const box = new THREE.Box3(new THREE.Vector3(pos.x-r, 0.2, pos.z-r), new THREE.Vector3(pos.x+r, 3.8, pos.z+r));
+      return wallBoxes.some(c => c.intersectsBox(box));
+    }
+    function moveSlide(pos, dx, dz, r) {
+      const nx = pos.clone(); nx.x += dx; if (!hitsWall(nx, r)) pos.x = nx.x;
+      const nz = pos.clone(); nz.z += dz; if (!hitsWall(nz, r)) pos.z = nz.z;
     }
 
-    function closeKeysModal() {
-      document.getElementById("keysOverlay").classList.remove("open");
+    function endRound(win, elapsed) {
+      state = "ended"; audio.chase.pause(); audio.amb.pause();
+      if (audio.gain) audio.gain.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.02);
+      document.exitPointerLock(); hud.style.display = "none"; cross.style.display = "none"; promptEl.style.display = "none";
+      if (!win) {
+        if (audio.catch.src) { audio.catch.currentTime = 0; audio.catch.play().catch(()=>{}); }
+        jumpscare.style.display = "grid";
+        setTimeout(() => {
+          jumpscare.style.display = "none";
+          document.getElementById("menuTitle").textContent = "DENETİMDE YAKALANDIN";
+          document.getElementById("menuSub").textContent = `${elapsed.toFixed(1)}s · ${collectedCount}/3 fatura · Mod: ${activePreset.label}`;
+          document.getElementById("startBtn").textContent = "Tekrar Kaç"; menu.style.display = "grid";
+        }, 1150);
+      } else {
+        document.getElementById("menuTitle").textContent = "VERGİDEN KURTULDUN!";
+        document.getElementById("menuSub").textContent = `Süre: ${elapsed.toFixed(1)}s · Mod: ${activePreset.label}`;
+        document.getElementById("startBtn").textContent = "Yeniden Oyna"; menu.style.display = "grid";
+      }
     }
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const locked = document.pointerLockElement === renderer.domElement;
+
+      if (state === "playing" && locked) {
+        const fwd = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+        const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+        const move = new THREE.Vector3();
+        if (keys["w"]) move.add(fwd); if (keys["s"]) move.sub(fwd); if (keys["d"]) move.add(right); if (keys["a"]) move.sub(right);
+        if (move.lengthSq() > 0) move.normalize();
+
+        const infStam = infStaminaChk.checked;
+        const sprinting = keys["shift"] && move.lengthSq() > 0 && (infStam || stamina > 1);
+        stamina = infStam ? 100 : (sprinting ? Math.max(0, stamina - 0.85) : Math.min(100, stamina + 0.36));
+        document.getElementById("stamBar").style.width = stamina + "%";
+
+        const spd = sprinting ? 0.25 : 0.155;
+        moveSlide(playerPos, move.x * spd, move.z * spd, 0.62);
+
+        velY -= 0.011; playerPos.y += velY;
+        if (playerPos.y <= 1.7) { playerPos.y = 1.7; velY = 0; grounded = true; }
+
+        camera.fov += ((sprinting ? 86 : 76) - camera.fov) * 0.15; camera.updateProjectionMatrix();
+        if (move.lengthSq() > 0 && grounded) bob += sprinting ? 0.24 : 0.14;
+        camera.position.set(playerPos.x, playerPos.y + Math.sin(bob) * 0.055, playerPos.z);
+
+        const elapsed = (now - startTime) / 1000;
+        let minDist = Infinity;
+
+        bots.forEach((b, i) => {
+          if (!b.active) return;
+          b.pathTimer -= 1;
+          if (b.pathTimer <= 0) {
+            b.wp = findNextWaypoint(b.pos, playerPos);
+            b.pathTimer = 14 + (i % 4);
+          }
+          const dx = b.wp[0] - b.pos.x, dz = b.wp[1] - b.pos.z;
+          const len = Math.hypot(dx, dz) || 1;
+          const botSpd = Math.min(0.45, (0.13 + elapsed * 0.001 + i * 0.012) * activePreset.speedMult);
+          moveSlide(b.pos, (dx / len) * botSpd, (dz / len) * botSpd, 0.72);
+
+          const realDist = Math.hypot(playerPos.x - b.pos.x, playerPos.z - b.pos.z);
+          if (realDist < minDist) { minDist = realDist; jumpImg.src = textures[i % textures.length]?.url || "image_e180d7.jpg"; }
+
+          b.group.position.set(b.pos.x, Math.abs(Math.sin(now*0.016 + b.phase))*0.2, b.pos.z);
+          b.group.lookAt(playerPos.x, b.group.position.y, playerPos.z);
+        });
+
+        const prox = Math.max(0, 1 - minDist / 28);
+        const red = Math.round(prox * 185);
+        fxVig.style.background = `radial-gradient(circle at center, transparent ${48 - prox*18}%, rgba(${red},0,0,${0.72 + prox*0.22}) 100%)`;
+
+        if (audio.chase.src) {
+          if (minDist < 28 && audio.chase.paused) audio.chase.play().catch(()=>{});
+          if (minDist >= 30 && !audio.chase.paused) audio.chase.pause();
+        } else if (audio.gain) {
+          audio.gain.gain.setTargetAtTime(prox * audio.vol * 0.22, audio.ctx.currentTime, 0.08);
+          audio.osc.frequency.setTargetAtTime(48 + prox * 175, audio.ctx.currentTime, 0.08);
+        }
+
+        const nearDoc = docs.some(d => !d.collected && d.mesh.position.distanceTo(playerPos) < 3.6);
+        const exitDist = Math.hypot(exitDoor.position.x - playerPos.x, exitDoor.position.z - playerPos.z);
+        if (nearDoc) { promptEl.textContent = "E: Faturayı Topla"; promptEl.style.display = "block"; }
+        else if (exitDist < 4.5) {
+          promptEl.textContent = collectedCount >= 3 ? "Çıkış açık! Kaçtın!" : `Çıkış için ${3 - collectedCount} fatura daha lazım`;
+          promptEl.style.display = "block";
+        } else promptEl.style.display = "none";
+
+        document.getElementById("hudStatus").textContent = `${collectedCount}/3 Fatura`;
+        document.getElementById("hudTime").textContent = elapsed.toFixed(1) + "s";
+        document.getElementById("distVal").textContent = (Number.isFinite(minDist) ? minDist : 0).toFixed(1) + "m";
+
+        if (collectedCount >= 3 && exitDist < 3.4) endRound(true, elapsed);
+        if (minDist < activePreset.catchDist) endRound(false, elapsed);
+      }
+
+      docs.forEach((d, i) => { if (!d.collected) d.mesh.rotation.y = now * 0.002 + i; });
+      camera.rotation.order = "YXZ"; camera.rotation.y = yaw; camera.rotation.x = pitch;
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+
+    addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
   </script>
 </body>
 </html>
